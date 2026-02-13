@@ -1,0 +1,12 @@
+
+streamlit
+pandas
+openpyxl
+plotly
+watchdog
+folium
+streamlit-folium
+geopandas
+scipy
+shapely
+numpy<2.0.0

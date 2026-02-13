@@ -235,5 +235,12 @@ folium.GeoJson(
 # 4. CONTROLES
 colormap_deptos.add_to(m)
 folium.LayerControl(collapsed=False).add_to(m)
-m
-# %%
+m.save(base_path / ".." / "data" / "mapa_interactivo.html")
+
+# GUARDAR DATOS ENRIQUECIDOS PARA LA APP
+# Limpiamos geometría para guardar en Excel/CSV
+df_export = departamentos_final.drop(columns=['geometry'], errors='ignore')
+export_path = base_path / ".." / "data" / "departamentos_con_metricas.xlsx"
+df_export.to_excel(export_path, index=False)
+print(f"✅ Datos enriquecidos guardados en: {export_path}")
+
